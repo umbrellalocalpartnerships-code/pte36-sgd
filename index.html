@@ -364,7 +364,18 @@ document.addEventListener('keydown',e=>{
 renderChips(); renderList();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
 </script><script>
-var SGD_VER="12-23 21:52";
-fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===SGD_VER)return;var K="pte36.reload.sgd."+SGD_VER;if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,"1");if(window.caches)caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("sgd")===0}).map(function(k){return caches.delete(k)})}).then(function(){location.reload()});else location.reload()}).catch(function(){});
+var __VER="12-23 22:01";
+fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+  if(!j||!j.v||j.v===__VER)return;
+  var K="pte36.reload.sgd."+__VER;
+  if(sessionStorage.getItem(K))return;
+  sessionStorage.setItem(K,"1");
+  var done=function(){location.reload();};
+  if(window.caches){
+    caches.keys().then(function(ks){
+      return Promise.all(ks.filter(function(k){return k.indexOf("sgd")===0;}).map(function(k){return caches.delete(k);}));
+    }).then(done).catch(done);
+  }else{done();}
+}).catch(function(){});
 </script>
 </body></html>
