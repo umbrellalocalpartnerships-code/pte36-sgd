@@ -1,7 +1,7 @@
 {
  "name": "萤火虫 SGD 预测",
  "short_name": "SGD",
- "start_url": "./",
+ "start_url": "./index.html?v=12231954",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
