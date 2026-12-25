@@ -364,7 +364,7 @@ document.addEventListener('keydown',e=>{
 renderChips(); renderList();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
 </script><script>
-var __VER="12-25 21:46";
+var __VER="12-25 22:21";
 fetch("version.json?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.v||j.v===__VER)return;
   var K="pte36.reload.sgd."+__VER;
